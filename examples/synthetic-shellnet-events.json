@@ -1,0 +1,13 @@
+[
+  {
+    "emitter": "0:1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a",
+    "chain_id": 421614,
+    "source_bridge": "0xbd444f65e30a85bcd13cc4f6331efe3bd242cd55",
+    "dapp_id": "0",
+    "deposit_id": "14",
+    "recipient": "0:e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4",
+    "amount_base_units": "5000",
+    "event": "DepositFinalized",
+    "message_id": "0xe5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+  }
+]

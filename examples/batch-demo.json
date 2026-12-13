@@ -1,0 +1,18 @@
+[
+  {
+    "transaction": "0xf3db940aab7288334d7e2c311041f146aa482a3d2e98862657e4ddfd35c6aa5a",
+    "views": "public-usdc-1283.rpc.json",
+    "inclusion": "public-usdc-1283.inclusion.json",
+    "shellnet_boc": "public-usdc-1283.shellnet.json"
+  },
+  {
+    "transaction": "0x107f0705aa76d7d29fb167c31aefc1ab298fe1249ceae6d0802c2d80a85fd706",
+    "views": "public-usdc-1007.rpc.json",
+    "inclusion": "public-usdc-1007.inclusion.json"
+  },
+  {
+    "transaction": "0xe1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1",
+    "views": "synthetic-nackl.json",
+    "shellnet": "synthetic-shellnet-events.json"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "evidence": "public_rpc",
+  "finality": "reported_finalized_by_both",
+  "independent_consensus_verified": false,
+  "independent_receipt_proof_verified": false,
+  "independently_verified_shellnet_credit": false,
+  "network": "Arbitrum Sepolia -> Shellnet",
+  "provider_errors": {},
+  "schema": "bridge-deposit-diagnostic-v1",
+  "shellnet": {
+    "authenticated": false,
+    "status": "not_checked"
+  },
+  "source": {
+    "amount_base_units": "1000",
+    "asset": "USDC",
+    "block": 336929622,
+    "block_hash": "0x6061ef1f0e468a37af74933de58a5f6bf36fd16a1265a39fec27b755f2f2d5ec",
+    "block_log_index": 1,
+    "block_timestamp": 1797014090,
+    "deposit_id": "1007",
+    "evm_sender": "0xb7338e271d12d756b930c7acc8b0b2344f08ea13",
+    "receipt_log_position": 1,
+    "shellnet_recipient": "0:475dade22fc8c8e0c91239b389e45112c4913f782956b86d0357dadeb20e0973",
+    "stage": "deposit_observed",
+    "token": "0x75faf114eafb1bdbe2f0316df893fd58ce46aa4d",
+    "token_action": "custody_transfer",
+    "transaction_index": 1
+  },
+  "source_bridge": "0xbd444f65e30a85bcd13cc4f6331efe3bd242cd55",
+  "source_chain_id": 421614,
+  "status": "source_deposit_corroborated",
+  "transaction": "0x107f0705aa76d7d29fb167c31aefc1ab298fe1249ceae6d0802c2d80a85fd706",
+  "transaction_submitted": false
+}

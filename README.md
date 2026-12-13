@@ -1,2 +1,86 @@
-# bridge-deposit-diagnostic
-Read-only testnet diagnostics for Acki Nacki Bridge deposits from Arbitrum Sepolia to Shellnet. Receipt proofs, Shellnet event replay, and batch reports.
+# Bridge Deposit Diagnostic v1.21.0
+
+A standalone, read-only companion to Bridge Withdrawal Diagnostic. This
+tool checks the reverse direction: **Arbitrum Sepolia → Acki Nacki Shellnet**.
+No wallet, keys, signing, gas or new transfer. Mainnet is not supported.
+
+## Run
+
+Python 3.10+ and curl are needed for live lookups. Offline replay needs
+only Python. Extract the ZIP and open a terminal in its root folder. On
+Windows, use `py -3` in place of `python3` if needed.
+
+    python3 deposit_diagnostic.py 0xYOUR_64_HEX_DEPOSIT_HASH
+
+For an offline demonstration using deliberately fictional data:
+
+    python3 deposit_diagnostic.py 0xe1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1 --offline examples/synthetic-usdc.json --shellnet-events examples/synthetic-shellnet-events.json
+
+Use `--save-evidence FILE` to save a new JSON file with the two source views;
+an existing file is never overwritten. The only supported live calls are
+read methods on the two built-in Sepolia RPCs. The tool does not read
+wallet files or automatically search Shellnet.
+
+## What the report means
+
+- `source_deposit_corroborated`: both RPC observations agree on the
+  supported Bridge transaction and its Deposit event, amount, token,
+  destination and token debit (USDC custody transfer or NACKL burn).
+- `source_reverted`: both RPCs report that the direct deposit call reverted.
+- `not_observed`, `source_inconclusive` or `source_views_disagree`:
+  data is absent, unavailable, invalid or conflicting. None means a failed
+  bridge transfer. Do not retry a deposit based only on these statuses.
+- An optional `--shellnet-events` JSON file lets you compare decoded events
+  from elsewhere against the EVM deposit. See the synthetic example for
+  the required fields. The tool does not read these events from Shellnet,
+  authenticate the imported file, or prove that the destination received
+  funds. A mixture of finalization and refusal observations is ambiguous
+  and sent for manual review.
+
+The index labeled `receipt_log_position` is local to the receipt. It is not
+the block-wide `block_log_index`. The two can differ, and only the
+receipt-local position is used by the upstream finalize-deposit argument.
+This release does not build or submit that argument. Source finality is
+reported by RPC providers; no receipt inclusion proof, chain consensus
+or Shellnet credit is independently verified. Direct calls only; router
+or multicall transactions are not diagnosed by this version.
+
+## Tests
+
+    python3 -m unittest discover -s tests
+
+## Sources
+
+- [Pinned v0.10.0 deployment](https://github.com/gosh-sh/bridge/blob/v0.10.0/README.md#the-current-deployment)
+- [EVM deposit event and receipt layout](https://github.com/gosh-sh/bridge/blob/v0.10.0/docs/EVM-contracts-spec.md)
+- [Shellnet-side bridge and emitted events](https://github.com/gosh-sh/bridge/blob/v0.10.0/contracts/an/exchange/eccBridge.sol)
+
+Independent tool; not an official release of the Acki Nacki Bridge team.
+
+## Public testnet demonstration
+
+Deposit ID 1007, 1000 USDC base units (0.001 USDC), was read from
+[two configured RPCs for this existing Arbitrum Sepolia transaction](https://sepolia.arbiscan.io/tx/0x107f0705aa76d7d29fb167c31aefc1ab298fe1249ceae6d0802c2d80a85fd706).
+Both reported it finalized on the source. Shellnet credit was not checked.
+See the included JSON report and replay the recorded responses:
+
+    python3 deposit_diagnostic.py 0x107f0705aa76d7d29fb167c31aefc1ab298fe1249ceae6d0802c2d80a85fd706 --offline examples/public-usdc-1007.rpc.json
+
+## v1.21.0: inclusion proofs, Shellnet lookup and casebook
+
+Use [START-HERE](START-HERE.md) for all commands. This release adds public
+source receipt and transaction root reconstruction, offline replay,
+bounded Shellnet event lookup and message-ID verification, linked recipient
+delivery observations, batch JSON/CSV/HTML, an offline setup check, and a
+disabled Mainnet preflight. The deposit leg does not use a ZK circuit.
+
+[Public USDC case 1283](https://sepolia.arbiscan.io/tx/0xf3db940aab7288334d7e2c311041f146aa482a3d2e98862657e4ddfd35c6aa5a)
+was reported finalized by both Sepolia RPCs. The tool reconstructed both
+source trie roots and matched the Shellnet finalization message by its hash
+and decoded fields. Shellnet's indexer reported a successful recipient
+transaction carrying the exact 1000 ECC3 base units. This capture does not
+independently authenticate the Shellnet state, inclusion or consensus.
+See the files beginning `examples/public-usdc-1283`.
+
+The receipt and cell serialization helpers were adapted from the companion
+[Bridge Withdrawal Diagnostic](https://github.com/h2so4nackl-code/bridge-withdrawal-diagnostic).

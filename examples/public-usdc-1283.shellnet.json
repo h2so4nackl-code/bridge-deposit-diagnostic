@@ -1,0 +1,41 @@
+{
+  "canonical_block_inclusion_verified": false,
+  "errors": [],
+  "events": [
+    {
+      "boc": "te6ccgECAwEAAQwAAZ/gANDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJrAAAAAABQ7QFrHt/lYAEByB7zV3cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAwAAAAAAAAAAAAAAAL1ET2XjCoW80TzE9jMe/jvSQs1VAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZu7gAAAAAAAAAAAAAAAAAAA+hHXa3iL8jI4MkSObOJ5FESxJE/eClWuG0DV9resg4Jcw==",
+      "boc_hash_matched": true,
+      "canonical_block_inclusion_verified": false,
+      "created_at": 1797185509,
+      "created_lt": "5303553",
+      "decoded_event": {
+        "amount_base_units": "1000",
+        "chain_id": 421614,
+        "dapp_id": "0",
+        "deposit_id": "1283",
+        "emitter": "0:1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a",
+        "event": "DepositFinalized",
+        "message_id": "0x6bc81a428161f626c7339d0f34135a019bccf998ecc5b4e4b5efb1b99f438c5c",
+        "recipient": "0:475dade22fc8c8e0c91239b389e45112c4913f782956b86d0357dadeb20e0973",
+        "source_bridge": "0xbd444f65e30a85bcd13cc4f6331efe3bd242cd55"
+      },
+      "delivery": {
+        "asset_credit_independently_verified": false,
+        "asset_transfer_status": "indexer_reports_exact_asset_transfer",
+        "bridge_tx": "0x334a0dbb64cdfd95f732c66876e1710a33217c83760ca9881d43f350f00e0102",
+        "currency_id": 3,
+        "delivery_message": "0xe526e41f4be70262f76a6c619421411f2e82d69ccfa6f71d918a37032aa2eaa2",
+        "recipient_tx": "0x580e701233b90b5e474e3b6a743dc94432007b260c93d377e0c1b9862b5b791c",
+        "reported_amount_base_units": "1000",
+        "status": "indexer_reports_successful_recipient_delivery"
+      },
+      "event": "DepositFinalized",
+      "message_id": "0x6bc81a428161f626c7339d0f34135a019bccf998ecc5b4e4b5efb1b99f438c5c"
+    }
+  ],
+  "events_scanned": 60,
+  "evm_transaction": "0xf3db940aab7288334d7e2c311041f146aa482a3d2e98862657e4ddfd35c6aa5a",
+  "recipient_balance_independently_verified": false,
+  "status": "shellnet_finalization_message_matched",
+  "transaction_submitted": false
+}
