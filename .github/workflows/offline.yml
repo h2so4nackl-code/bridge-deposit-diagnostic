@@ -1,0 +1,26 @@
+name: Offline checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run unit tests and doctor
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 bridge_deposit.py doctor
+      - name: Replay public demo twice and check deterministic HTML
+        run: |
+          python3 bridge_deposit.py demo
+          python3 bridge_deposit.py demo --format html > /tmp/bridge-deposit-report-a.html
+          python3 bridge_deposit.py demo --format html > /tmp/bridge-deposit-report-b.html
+          cmp /tmp/bridge-deposit-report-a.html /tmp/bridge-deposit-report-b.html
+          grep -q 'shellnet_finalization_message_matched' /tmp/bridge-deposit-report-a.html

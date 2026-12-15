@@ -7,11 +7,15 @@ import json
 from pathlib import Path
 import sys
 
+import deposit_capsule as capsule
 import deposit_diagnostic as d
+import deposit_demo as demo
 import deposit_inclusion as proof
+import deposit_review as review
+import deposit_review_batch as review_group
 import deposit_shellnet as shell
 
-VERSION="1.21.0"
+VERSION="3.0.0"
 DEMO="0x107f0705aa76d7d29fb167c31aefc1ab298fe1249ceae6d0802c2d80a85fd706"
 ROOT=Path(__file__).resolve().parent
 LIMIT=20
@@ -129,6 +133,29 @@ def cli(argv=None):
     br=sub.add_parser("batch",help="replay a manifest to a new report directory")
     br.add_argument("manifest",type=Path)
     br.add_argument("output",type=Path)
+    cp=sub.add_parser("pack-evidence", help="package and replay one deposit offline")
+    cp.add_argument("hash")
+    cp.add_argument("--views",type=Path,required=True)
+    cp.add_argument("--inclusion",type=Path,required=True)
+    cp.add_argument("--shellnet",type=Path)
+    cp.add_argument("--checkpoint",help="caller-trusted exact block hash, optional")
+    cp.add_argument("--output",type=Path,required=True)
+    cr=sub.add_parser("replay-evidence", help="recompute an offline evidence capsule")
+    cr.add_argument("capsule",type=Path)
+    cr.add_argument("--checkpoint",help="caller-trusted exact block hash, optional")
+    cr.add_argument("--expected-sha256",help="independently obtained 0x-prefixed SHA-256")
+    report=sub.add_parser("report-evidence", help="print a plain-text report from an offline capsule")
+    report.add_argument("capsule",type=Path)
+    report.add_argument("--checkpoint",help="caller-trusted exact block hash, optional")
+    report.add_argument("--expected-sha256",help="independently obtained 0x-prefixed SHA-256")
+    compare=sub.add_parser("compare-evidence", help="compare two offline capsules for the same deposit")
+    compare.add_argument("before",type=Path)
+    compare.add_argument("after",type=Path)
+    groups=sub.add_parser("review-batch", help="replay 1–20 prepared evidence capsules offline")
+    groups.add_argument("capsules",nargs="+",type=Path)
+    groups.add_argument("--format",choices=("json","csv","html"),default="json")
+    public_demo=sub.add_parser("demo", help="replay the included public USDC case offline")
+    public_demo.add_argument("--format",choices=("json","csv","html"),default="json")
     parsed=p.parse_args(args)
     try:
         if parsed.command=="doctor":
@@ -171,6 +198,28 @@ def cli(argv=None):
                     f.write(wire)
             print(json.dumps(result,indent=2,sort_keys=True))
             return 0 if result["status"] in {"shellnet_finalization_message_matched","shellnet_refusal_message_matched"} else 2
+        elif parsed.command=="pack-evidence":
+            result=capsule.pack(d.hx(parsed.hash,64,"transaction hash"),d.read_json(parsed.views),
+                                d.read_json(parsed.inclusion),
+                                d.read_json(parsed.shellnet) if parsed.shellnet else None,
+                                parsed.output,parsed.checkpoint)
+        elif parsed.command=="replay-evidence":
+            result=capsule.replay(parsed.capsule,parsed.checkpoint,parsed.expected_sha256)
+        elif parsed.command=="report-evidence":
+            print(review.render(review.read(parsed.capsule,"report",parsed.checkpoint,parsed.expected_sha256)),end="")
+            return 0
+        elif parsed.command=="compare-evidence":
+            result=review.compare(review.read(parsed.before,"before"),review.read(parsed.after,"after"))
+        elif parsed.command in ("review-batch","demo"):
+            result=(review_group.review_batch(parsed.capsules) if parsed.command=="review-batch"
+                    else demo.run(ROOT/"examples"))
+            if parsed.format=="csv":
+                print(review_group.render_csv(result),end="")
+            elif parsed.format=="html":
+                print(review_group.render_html(result),end="")
+            else:
+                print(json.dumps(result,indent=2,sort_keys=True))
+            return 2 if result["needs_review"] else 0
         else:
             result=batch(parsed.manifest,parsed.output)
         print(json.dumps(result,indent=2,sort_keys=True))

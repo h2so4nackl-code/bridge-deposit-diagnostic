@@ -1,10 +1,10 @@
-# Bridge Deposit Diagnostic v1.21.0
+# Bridge Deposit Diagnostic v3.0.0
 
 A standalone, read-only companion to Bridge Withdrawal Diagnostic. This
 tool checks the reverse direction: **Arbitrum Sepolia → Acki Nacki Shellnet**.
 No wallet, keys, signing, gas or new transfer. Mainnet is not supported.
 
-## Start here: v1.21.0
+## Start here: v3.0.0
 
 Follow [START-HERE](START-HERE.md) to check your setup and replay the public
 example offline with `bridge_deposit.py`. Python 3.10+ is required; only
@@ -15,6 +15,38 @@ source receipt and transaction root reconstruction, offline replay,
 bounded Shellnet event lookup and message-ID verification, linked recipient
 delivery observations, batch JSON/CSV/HTML, an offline setup check, and a
 disabled Mainnet preflight. The deposit leg does not use a ZK circuit.
+
+## New in v3.0.0: offline demo, HTML, and CI
+
+Run `python3 bridge_deposit.py demo` to replay the included public USDC
+testnet case without a wallet, connection, or dependencies to install
+beyond Python. For a self-contained HTML report, run
+`python3 bridge_deposit.py demo --format html > deposit-demo.html`.
+The same HTML option works for batch capsule reviews. Reports exclude raw
+evidence and local paths; they include public transaction identifiers.
+The read-only GitHub Actions workflow runs tests, doctor and the
+deterministic demo without a provider credential.
+
+## New in v2.2.0: offline capsule batch review
+
+Replay up to 20 prepared evidence capsules independently in one run.
+Receive a JSON or CSV triage list even when individual files are absent
+or invalid. See the [batch review semantics](START-HERE.md#review-a-batch-of-capsules).
+This is separate from the existing batch manifest command for raw input.
+
+## New in v2.1.0: offline reports and comparisons
+
+Summarize a replayed capsule in plain text, or compare the evidence
+coverage of two capsules for the same deposit. Neither operation checks
+live state or claims a transfer succeeded. See [the examples](START-HERE.md#review-a-capsule-and-compare-two-captures).
+
+## New in v2.0.0: portable offline evidence
+
+Package saved Sepolia views and inclusion evidence, plus optional Shellnet
+message evidence, into one canonical JSON file. Replay independently
+recomputes the evidence instead of trusting an exported verdict. A digest
+only authenticates bytes when obtained through a separate trusted channel;
+it does not authenticate either chain. See the [walkthrough](START-HERE.md#take-an-offline-evidence-capsule-with-you).
 
 ## Public testnet demonstration: case 1283
 
