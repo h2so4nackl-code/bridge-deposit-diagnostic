@@ -1,4 +1,4 @@
-# Bridge Deposit Diagnostic v3.0.0
+# Bridge Deposit Diagnostic v5.0.0
 
 Testnet beta for Arbitrum Sepolia → Shellnet. No wallet, keys, real funds,
 new transfer, services or packages to install. Python 3.10+ is needed;
@@ -119,3 +119,15 @@ Exit 0 means no item needs review; exit 2 means at least one incomplete,
 invalid, missing or unreadable item (or invalid invocation). Duplicates
 inherit the first item's outcome. The report never substitutes for
 independently verified finality or credit, and no transaction is sent.
+
+## Prepare a support summary
+
+    python3 bridge_deposit.py support-triage case-1283.capsule.json
+
+Add `--include-public-ids` only if you intend to disclose the transaction
+hash and capsule digest. The summary contains only reviewed observations,
+explicit limits and a next step. It does not disclose capsule contents,
+local paths or parser errors. Exit 0 means the saved evidence is reviewable;
+exit 2 means it is incomplete or could not be reviewed. Neither exit code
+is a verdict on delivery, finality or credit. Do not retry or sign a deposit
+based on this report.

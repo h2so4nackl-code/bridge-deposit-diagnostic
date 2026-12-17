@@ -1,10 +1,10 @@
-# Bridge Deposit Diagnostic v3.0.0
+# Bridge Deposit Diagnostic v5.0.0
 
 A standalone, read-only companion to Bridge Withdrawal Diagnostic. This
 tool checks the reverse direction: **Arbitrum Sepolia → Acki Nacki Shellnet**.
 No wallet, keys, signing, gas or new transfer. Mainnet is not supported.
 
-## Start here: v3.0.0
+## Start here: v5.0.0
 
 Follow [START-HERE](START-HERE.md) to check your setup and replay the public
 example offline with `bridge_deposit.py`. Python 3.10+ is required; only
@@ -15,6 +15,13 @@ source receipt and transaction root reconstruction, offline replay,
 bounded Shellnet event lookup and message-ID verification, linked recipient
 delivery observations, batch JSON/CSV/HTML, an offline setup check, and a
 disabled Mainnet preflight. The deposit leg does not use a ZK circuit.
+
+## New in v5.0.0: offline support triage
+
+Replay one prepared capsule into a concise support summary that separates
+source commitments, destination message evidence and verification limits.
+No raw evidence, local paths, or transaction identifiers are included by
+default. See [the support command](START-HERE.md#prepare-a-support-summary).
 
 ## New in v3.0.0: offline demo, HTML, and CI
 

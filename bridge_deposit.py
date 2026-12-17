@@ -10,12 +10,13 @@ import sys
 import deposit_capsule as capsule
 import deposit_diagnostic as d
 import deposit_demo as demo
+import deposit_triage as triage
 import deposit_inclusion as proof
 import deposit_review as review
 import deposit_review_batch as review_group
 import deposit_shellnet as shell
 
-VERSION="3.0.0"
+VERSION="5.0.0"
 DEMO="0x107f0705aa76d7d29fb167c31aefc1ab298fe1249ceae6d0802c2d80a85fd706"
 ROOT=Path(__file__).resolve().parent
 LIMIT=20
@@ -156,6 +157,9 @@ def cli(argv=None):
     groups.add_argument("--format",choices=("json","csv","html"),default="json")
     public_demo=sub.add_parser("demo", help="replay the included public USDC case offline")
     public_demo.add_argument("--format",choices=("json","csv","html"),default="json")
+    support=sub.add_parser("support-triage", help="summarize one saved capsule for support, offline")
+    support.add_argument("capsule",type=Path)
+    support.add_argument("--include-public-ids",action="store_true",help="include transaction hash and capsule digest")
     parsed=p.parse_args(args)
     try:
         if parsed.command=="doctor":
@@ -210,6 +214,10 @@ def cli(argv=None):
             return 0
         elif parsed.command=="compare-evidence":
             result=review.compare(review.read(parsed.before,"before"),review.read(parsed.after,"after"))
+        elif parsed.command=="support-triage":
+            result=triage.support_triage(parsed.capsule,parsed.include_public_ids)
+            print(json.dumps(result,indent=2,sort_keys=True))
+            return 0 if result["status"]=="reviewable_evidence" else 2
         elif parsed.command in ("review-batch","demo"):
             result=(review_group.review_batch(parsed.capsules) if parsed.command=="review-batch"
                     else demo.run(ROOT/"examples"))
